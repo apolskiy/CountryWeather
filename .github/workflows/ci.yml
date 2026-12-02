@@ -60,10 +60,15 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
 
-      - name: Set up Python 3.14.5
+      # 2026-12-02: 3.14.5 to 3.14.10. ubuntu-latest moved to Ubuntu 26.04, for
+      # which actions/python-versions builds 3.14.6 and later only, so 3.14.5
+      # failed setup before any check ran. The patch stays pinned so a run is
+      # reproducible; ubuntu-latest stays, since pinning an older image only
+      # postpones the same break to that image's retirement.
+      - name: Set up Python 3.14.10
         uses: actions/setup-python@v7
         with:
-          python-version: '3.14.5'
+          python-version: '3.14.10'
           cache: 'pip'
 
       - name: Install Dependencies
@@ -84,10 +89,11 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
 
-      - name: Set up Python 3.14.5
+      # 2026-12-02: 3.14.10, as in the lint job above.
+      - name: Set up Python 3.14.10
         uses: actions/setup-python@v7
         with:
-          python-version: '3.14.5'
+          python-version: '3.14.10'
           cache: 'pip'
 
       - name: Install Dependencies

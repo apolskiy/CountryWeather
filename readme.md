@@ -56,11 +56,11 @@ against a previous run's artifacts.
 
 ## 2. Setup & Installation
 
-<sub>v1.0.0 &middot; 2026-08-10</sub>
+<sub>v1.3.2 &middot; 2026-12-02</sub>
 
 ### Prerequisites
 
-* Python 3.14.5
+* Python 3.14.10
 * Allure Commandline
 
 ### Installation

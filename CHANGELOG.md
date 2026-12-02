@@ -23,6 +23,18 @@ in the evening in one timezone still agrees with the commit that carries it.
 
 ---
 
+## v1.3.2 - 2026-12-02
+
+### Fixed
+
+- **CI failed before any check ran** (run 46937580532). `ubuntu-latest` moved
+  to Ubuntu 26.04 after the last run in August, and `actions/setup-python` has
+  no Python 3.14.5 build for it: 26.04 builds begin at 3.14.6. Both jobs now
+  pin 3.14.10, the newest patch, built for 22.04, 24.04 and 26.04. The patch
+  stays pinned so a run is reproducible, and `ubuntu-latest` stays, since
+  pinning an older image only postpones the same break to that image's
+  retirement. §2 names the new version.
+
 ## v1.3.1 - 2026-08-18
 
 ### Fixed
